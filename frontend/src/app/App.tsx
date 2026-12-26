@@ -192,6 +192,7 @@ export default function App() {
       const taskId = task.task_id;
       
       setMriUrl(`${API_BASE_URL}/tasks/${taskId}/mri`);
+      setMaskUrl(`${API_BASE_URL}/tasks/${taskId}/mask`);
       setAnalysisProgress('Running pipeline (Preprocessing -> Registration -> Atlas HarP -> Volumetry)...');
       const ws = new WebSocket("ws");
 
@@ -225,7 +226,7 @@ export default function App() {
     setSelectedFileObj(null); // Clear local file to use backend URLs
     setAge(task.age.toString());
     setMriUrl(`${API_BASE_URL}/tasks/${task.task_id}/mri`);
-    if (task.status === 'completed') {
+    if (task.status === TaskStatus.DONE) {
       setMaskUrl(`${API_BASE_URL}/tasks/${task.task_id}/mask`);
       setAnalysisResults({
         left_volume:  task.left_volume,

@@ -8,8 +8,8 @@ RUN npm ci
 
 COPY . .
 
-ENV VITE_API_BASE_URL=http://localhost/api
-ENV VITE_API_WS_URL=ws://localhost/ws
+ENV VITE_API_BASE_URL=/api
+ENV VITE_API_WS_URL=/ws
 
 RUN npm run build
 
