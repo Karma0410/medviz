@@ -387,6 +387,14 @@ def hausdorff_distance_95(
     return float(np.percentile(distances, 95))
 
 
+def sanitize_metrics(results: dict) -> dict:
+    for key, value in results.items():
+        if isinstance(value, float) and not math.isfinite(value):
+            results[key] = None
+
+    return results
+
+
 def run_segmentation_pipeline(
     mri_path: str,
     already_preprocessed: bool | None = None,
@@ -509,7 +517,7 @@ def run_segmentation_pipeline(
         f"Dice : G={d_L:.3f}  D={d_R:.3f}  |  IoU : G={i_L:.3f}  D={i_R:.3f}"
     )
 
-    return {
+    return sanitize_metrics({
         "left_volume": float(vol_L * 1000),
         "right_volume": float(vol_R * 1000),
         "total_volume": float(vol_total * 1000),
@@ -526,15 +534,7 @@ def run_segmentation_pipeline(
         "mask_path": mask_output_path,
         "mask_space": mask_space,
         "status_text": status_text,
-    }
-
-def sanitize_metrics(results: dict) -> dict:
-    for key, value in results.items():
-        if isinstance(value, float) and not math.isfinite(value):
-            results[key] = None
-
-    return results
-
+    })
 
 if __name__ == "__main__":
     logging.basicConfig(
