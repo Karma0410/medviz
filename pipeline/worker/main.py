@@ -43,6 +43,7 @@ def main():
             results = run_segmentation_pipeline(
                 mri_path, already_preprocessed, mask_output_path
             )
+            results = sanitize_metrics(results)
             logger.info(f"Résultats : {results}")
             enqueue_result(task_id, results)
         except Exception as e:

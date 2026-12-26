@@ -521,12 +521,19 @@ def run_segmentation_pipeline(
         "dice_right": float(d_R),
         "iou_left": float(i_L),
         "iou_right": float(i_R),
-        "hd95_left": float(hd95_L),
-        "hd95_right": float(hd95_R),
+        "hd95_left": float(hd95_L) if np.isfinite(hd95_L) else None,
+        "hd95_right": float(hd95_R) if np.isfinite(hd95_R) else None,
         "mask_path": mask_output_path,
         "mask_space": mask_space,
         "status_text": status_text,
     }
+
+def sanitize_metrics(results: dict) -> dict:
+    for key, value in results.items():
+        if isinstance(value, float) and not math.isfinite(value):
+            results[key] = None
+
+    return results
 
 
 if __name__ == "__main__":
