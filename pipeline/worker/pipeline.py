@@ -5,6 +5,7 @@ from pathlib import Path
 import nibabel as nib
 import numpy as np
 import SimpleITK as sitk
+import math
 from scipy.ndimage import (
     binary_closing,
     binary_erosion,
