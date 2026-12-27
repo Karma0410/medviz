@@ -1,6 +1,10 @@
 
 name: Build and publish Docker images
 
+concurrency:
+  group: medviz-main-build
+  cancel-in-progress: false
+
 on:
   push:
     branches:
